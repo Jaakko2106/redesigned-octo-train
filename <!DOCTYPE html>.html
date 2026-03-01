@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum Vitae</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Prevent horizontal scroll due to off-canvas */
+            background-color: #f1f0f6; /* Light gray background for the page body */
+        }
+        /* Custom styles for the off-canvas menu transition */
+        .off-canvas-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+            background-color: rgba(49, 46, 129, 0.7); /* Equivalent to indigo-800 with 85% opacity */
+            backdrop-filter: blur(8px); /* Add a blur effect */
+        }
+        .off-canvas-menu.open {
+            transform: translateX(0);
+        }
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+        .overlay.open {
+            visibility: visible;
+            opacity: 1;
+        }
+        /* Smooth scroll for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Keyframe Animations */
+        @keyframes fadeInFromBottom {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Apply animations to elements that will be observed */
+        .animate-on-scroll {
+            opacity: 0;
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-up {
+            transform: translateY(20px);
+        }
+        .zoom-in {
+             transform: scale(0.95);
+        }
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 100; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.5); /* Black w/ opacity */
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            animation: zoomIn 0.3s ease-out;
+        }
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #aaa;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: #000;
+        }
+        /* AI Feature Styles */
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4f46e5;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .color-swatch {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            display: inline-block;
+            margin-right: 8px;
+            vertical-align: middle;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .skill-tag {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            cursor: pointer;
+        }
+        .skill-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .carousel-slide {
+            display: none;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .carousel-slide.active {
+            display: block;
+        }
+        .topography {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white/80 backdrop-blur-md shadow-sm p-4 flex justify-between items-center fixed w-full top-0 left-0 z-50">
+        <div class="flex items-center">
+            <!-- REPLACED SVG LOGO WITH IMAGE TAG -->
+            <img src="Asset 2.svg" alt="Jaakko Logo" class="w-10 h-10 mr-3 object-contain">
+            <span class="text-xl font-bold text-indigo-700 hidden sm:inline">Jaakko | CV</span>
+        </div>
+        <button id="menu-toggle" class="p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <svg class="w-6 h-6 text-indigo-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+    </header>
+
+    <div id="off-canvas-menu" class="off-canvas-menu fixed top-0 left-0 h-full w-64 text-white shadow-lg p-6 pt-20 z-50 flex flex-col">
+        <button id="close-menu" class="absolute top-4 right-4 p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        <nav class="flex flex-col space-y-4">
+            <a href="#home" class="text-lg hover:text-indigo-200 transition duration-300 ease-in-out rounded-lg px-3 py-2 menu-link flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-home mr-2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                Home
+            </a>
+            <a href="#about" class="text-lg hover:text-indigo-200 transition duration-300 ease-in-out rounded-lg px-3 py-2 menu-link flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user mr-2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                About
+            </a>
+            <a href="#experience" class="text-lg hover:text-indigo-200 transition duration-300 ease-in-out rounded-lg px-3 py-2 menu-link flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-briefcase-business mr-2"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a10 10 0 0 1-10 10c-4.42 0-8-3.13-8-7a10 10 0 0 1 10-10c4.42 0 8 3.13 8 7"/><path d="M12 12h.01"/></svg>
+                Experience
+            </a>
+            <a href="#education" class="text-lg hover:text-indigo-200 transition duration-300 ease-in-out rounded-lg px-3 py-2 menu-link flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-graduation-cap mr-2"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.084a1 1 0 0 0 0 1.838l8.57 3.838a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+                Education
+            </a>
+            <a href="#works" class="text-lg hover:text-indigo-200 transition duration-300 ease-in-out rounded-lg px-3 py-2 menu-link flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette mr-2"><circle cx="12" cy="12" r="10"/><path d="M17.5 6.5 17 7l-1.75 1.75A.5.5 0 0 1 13.75 9l-1.5-1.5a.5.5 0 0 1-.13-.45c-.3-.83-.98-1.5-1.82-1.82a.5.5 0 0 1-.45-.13L7 7.5l.5-.5"/><path d="M4.6 9.4a5.5 5.5 0 0 0 0 7.2L9.4 19"/><path d="M14.6 19.4a5.5 5.5 0 0 0 7.2 0L19.4 14.6"/><path d="M19.4 9.4a5.5 5.5 0 0 0-7.2 0L14.6 4.6"/></svg>
+                Works
+            </a>
+            <a href="#contact" class="text-lg hover:text-indigo-200 transition duration-300 ease-in-out rounded-lg px-3 py-2 menu-link flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail mr-2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                Contact
+            </a>
+        </nav>
+        <div class="mt-auto border-t border-indigo-400 pt-4">
+            <p class="font-bold text-lg">Jaakko</p><br>
+            <p class="text-sm text-indigo-200">jaakko.kkallio@gmail.com</p>
+        </div>
+    </div>
+
+    <div id="overlay" class="overlay fixed inset-0 z-40"></div>
+
+    <main>
+
+        <section id="home" class="min-h-screen w-full flex flex-col justify-center items-center text-center p-8 bg-gradient-to-br from-indigo-600 to-purple-700 text-white topography">
+            <div class="max-w-4xl mx-auto">
+                 <h1 class="text-5xl md:text-7xl font-bold mb-4 animate-on-scroll fade-in-up">Hi, I'm Jaakko</h1>
+                <p class="text-xl md:text-2xl mb-8 animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">An All-Around Graphic Designer</p>
+                <div class="w-48 h-48 md:w-64 md:h-64 mx-auto bg-white rounded-full flex items-center justify-center overflow-hidden shadow-2xl border-4 border-indigo-200 animate-on-scroll zoom-in" style="animation-delay: 0.4s;">
+                    <img src="https://lh3.googleusercontent.com/a/ACg8ocIErQDc91ck-z8LvnzwofgI158k8P3kfkldTtQ0pTqMygEIhMMZTA=s539-c-no" alt="Photo of Jaakko" class="w-full h-full object-cover">
+                </div>
+                <p class="mt-8 text-lg max-w-2xl mx-auto animate-on-scroll fade-in-up" style="animation-delay: 0.6s;">
+                    Specializing in branding, UI/UX, and visual storytelling. I create designs that communicate effectively and leave a lasting impression.
+                </p>
+            </div>
+        </section>
+
+        <section id="about" class="w-full py-20 bg-white">
+            <div class="max-w-5xl mx-auto px-8">
+                 <h2 class="text-4xl font-bold text-indigo-700 mb-12 text-center animate-on-scroll fade-in-up">About Me</h2>
+                <div class="flex flex-col md:flex-row items-center md:items-start gap-12">
+                    <div class="md:w-1/3 flex justify-center animate-on-scroll zoom-in">
+                        <img src="https://media.licdn.com/dms/image/v2/D5603AQEhzhXGWz4l-Q/profile-displayphoto-shrink_800_800/B56ZjA0Xo2HMAs-/0/1755581611076?e=1762992000&v=beta&t=pXYoyfL_lmgTTPWNUU2CiXdi2ZSo3R02Yr3LHP8wip4" alt="Professional Headshot" class="rounded-full w-60 h-60 object-cover shadow-lg border-4 border-indigo-200">
+                    </div>
+                    <div class="md:w-2/3 text-center md:text-left animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
+                        <p id="about-me-text" class="text-lg leading-relaxed text-gray-700 mb-4">
+                            I am a graphic designer with 20 years of experience, passionate about crafting visually compelling and impactful designs. I thrive on challenges and continuously seek to learn new techniques and tools to push the boundaries of creativity. My expertise spans across various design disciplines, including branding, digital illustration, web design, and print media. I believe in a collaborative approach, working closely with clients to understand their vision and translate it into effective design solutions that not Pre-Rendering only look good but also achieve their strategic goals.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-16 animate-on-scroll fade-in-up" style="animation-delay: 0.4s;">
+                    <h3 class="text-3xl font-bold text-indigo-700 mb-8 text-center">My Skills</h3>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <div class="skill-tag bg-indigo-100 text-indigo-800 font-semibold py-3 px-6 rounded-full shadow-sm" data-skill="Branding">Branding</div>
+                        <div class="skill-tag bg-indigo-100 text-indigo-800 font-semibold py-3 px-6 rounded-full shadow-sm" data-skill="UI/UX Design">UI/UX Design</div>
+                        <div class="skill-tag bg-indigo-100 text-indigo-800 font-semibold py-3 px-6 rounded-full shadow-sm" data-skill="Print Design">Print Design</div>
+                        <div class="skill-tag bg-indigo-100 text-indigo-800 font-semibold py-3 px-6 rounded-full shadow-sm" data-skill="Digital Illustration">Digital Illustration</div>
+                        <div class="skill-tag bg-indigo-100 text-indigo-800 font-semibold py-3 px-6 rounded-full shadow-sm" data-skill="Adobe Creative Suite">Adobe Creative Suite</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="w-full py-20 bg-gray-50">
+            <div class="max-w-5xl mx-auto px-8">
+                 <h2 class="text-4xl font-bold text-indigo-700 mb-12 text-center animate-on-scroll fade-in-up">Work Experience</h2>
+                <div class="space-y-8">
+                    <div class="bg-white p-8 rounded-lg shadow-md border border-indigo-100 animate-on-scroll fade-in-up">
+                        <h3 class="text-2xl font-semibold text-indigo-800 mb-2">Senior Graphic Designer</h3>
+                        <p class="text-lg text-gray-700 mb-1">Creative Solutions Inc.</p>
+                        <p class="text-md text-gray-600">2018 - Present</p>
+                        <ul class="list-disc list-inside mt-4 text-gray-700 space-y-2">
+                            <li>Led brand identity projects for high-profile clients from concept to completion.</li>
+                            <li>Mentored junior designers and provided creative direction on team projects.</li>
+                            <li>Developed UI/UX designs for responsive websites and mobile applications.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-md border border-indigo-100 animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
+                        <h3 class="text-2xl font-semibold text-indigo-800 mb-2">Mid-Level Graphic Designer</h3>
+                        <p class="text-lg text-gray-700 mb-1">DesignHub Agency</p>
+                        <p class="text-md text-gray-600">2014 - 2018</p>
+                        <ul class="list-disc list-inside mt-4 text-gray-700 space-y-2">
+                            <li>Created marketing collateral, including brochures, social media graphics, and trade show displays.</li>
+                            <li>Collaborated with marketing teams to produce visually engaging campaigns.</li>
+                            <li>Worked extensively with Adobe Creative Suite (Photoshop, Illustrator, InDesign).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="w-full py-20 bg-white">
+            <div class="max-w-5xl mx-auto px-8">
+                 <h2 class="text-4xl font-bold text-indigo-700 mb-12 text-center animate-on-scroll fade-in-up">Education</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-md border border-indigo-100 animate-on-scroll fade-in-up">
+                        <h3 class="text-2xl font-semibold text-indigo-800 mb-2">MEDIA-ASSISTANT</h3>
+                        <p class="text-lg text-gray-700 mb-1">PIIPPOLA INSTITUTE OF CRAFTS AND DESIGN</p>
+                        <p class="text-md text-gray-600">Graduated: May 2006</p>
+                        <ul class="list-disc list-inside mt-4 text-gray-700 space-y-2">
+                            <li>Specialized in branding, graphic design and digital media.</li>
+                            <li>Completed capstone project on interactive design.</li>
+                         
+                        </ul>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-md border border-indigo-100 animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
+                        <h3 class="text-2xl font-semibold text-indigo-800 mb-2">YOUTH AND COMMUNITY COUNSELOR</h3>
+                        <p class="text-lg text-gray-700 mb-1">STEP Institute</p>
+                        <p class="text-md text-gray-600">Graduated: august 2022</p>
+                        <ul class="list-disc list-inside mt-4 text-gray-700 space-y-2">
+                            <li>To work with people under variety of roots</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="works" class="w-full py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-8">
+                 <h2 class="text-4xl font-bold text-indigo-700 mb-12 text-center animate-on-scroll fade-in-up">My Works</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project Card 1 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden transform hover:-translate-y-2 transition duration-300 ease-in-out border border-gray-200 animate-on-scroll fade-in-up">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/Helsinki_logo.svg" alt="Branding Project" class="w-full h-56 object-cover project-image">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-indigo-800 mb-2 project-title" data-project-id="1">Brand Identity Design</h3>
+                            <p class="text-gray-700 text-sm mb-4 project-description" data-project-id="1">A complete brand overhaul for a tech startup, including logo, color palette, and typography. This project focused on creating a modern and trustworthy brand presence.</p>
+                            <button class="view-project-btn w-full bg-indigo-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-indigo-700 transition duration-300">View Project &rarr;</button>
+                            <div class="flex flex-col gap-2 mt-4">
+                                <button class="suggest-title-btn bg-transparent border-2 border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 flex items-center justify-center text-sm">
+                                    ✨ Suggest Title
+                                </button>
+                                <button class="generate-palette-btn bg-transparent border-2 border-orange-500 text-orange-600 hover:bg-orange-500 hover:text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 flex items-center justify-center text-sm">
+                                    ✨ Generate Palette
+                                </button>
+                                <button class="suggest-typography-btn bg-transparent border-2 border-teal-500 text-teal-600 hover:bg-teal-500 hover:text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 flex items-center justify-center text-sm">
+                                    ✨ Typography
+                                </button>
+                                <button class="social-post-btn bg-transparent border-2 border-pink-500 text-pink-600 hover:bg-pink-500 hover:text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 flex items-center justify-center text-sm">
+                                    ✨ Social Post
+                                </button>
+                                <button class="case-study-btn bg-transparent border-2 border-red-500 text-red-600 hover:bg-red-500 hover:text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 flex items-center justify-center text-sm">
+                                    ✨ Case Study
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- Project Card 2 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden transform hover:-translate-y-2 transition duration-300 ease-in-out border border-gray-200 animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
+                        <img src="https://placehold.co/600x400/B8B8FF/3F51B5?text=Web+Design+Project" alt="Web Design Project" class="w-full h-56 object-cover project-image">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-indigo-800 mb-2 project-title" data-project-id="2">Responsive Web Design</h3>
+                            <p class="text-gray-700 text-sm mb-4 project-description" data-project-id="2">Designed and prototyped a responsive website for an e-commerce platform, focusing on user experience and conversion optimization.</p>
+                             <button class="view-project-btn w-full bg-indigo-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-indigo-700 transition duration-300">View Project &rarr;</button>
+                            <div class="flex flex-col gap-2 mt-4">
+                                <button class="suggest-title-btn bg-transparent border-2 border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 flex items-center justify-center text-sm">
+                                    ✨ Suggest Title
+                                </button>
+                                <button class="generate-palette-btn bg-transparent border-2 border-orange-500 text-orange-600 hover:bg-orange-500 hover:text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 flex items-center justify-center text-sm">
+                                    ✨ Generate Palette
+                                </button>
+                                <button class="suggest-typography-btn bg-transparent border-2 border-teal-500 text-teal-600 hover:bg-teal-500 hover:text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 flex items-center justify-center text-sm">
+                                    ✨ Typography
+                                </button>
+                                <button class="social-post-btn bg-transparent border-2 border-pink-500 text-pink-600 hover:bg-pink-500 hover:text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 flex items-center justify-center text-sm">
+                                    ✨ Social Post
+                                </button>
+                                <button class="case-study-btn bg-transparent border-2 border-red-500 text-red-600 hover:bg-red-500 hover:text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 flex items-center justify-center text-sm">
+                                    ✨ Case Study
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- Project Card 3 -->
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden transform hover:-translate-y-2 transition duration-300 ease-in-out border border-gray-200 animate-on-scroll fade-in-up" style="animation-delay: 0.4s;">
+                        <img src="https://placehold.co/600x400/B8B8FF/3F51B5?text=Illustration+Project" alt="Illustration Project" class="w-full h-56 object-cover project-image">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-indigo-800 mb-2 project-title" data-project-id="3">Digital Illustration Series</h3>
+                            <p class="text-gray-700 text-sm mb-4 project-description" data-project-id="3">A series of digital illustrations for a children's book, bringing characters to life with vibrant colors and engaging scenes.</p>
+                             <button class="view-project-btn w-full bg-indigo-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-indigo-700 transition duration-300">View Project &rarr;</button>
+                            <div class="flex flex-col gap-2 mt-4">
+                                <button class="suggest-title-btn bg-transparent border-2 border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 flex items-center justify-center text-sm">
+                                    ✨ Suggest Title
+                                </button>
+                                <button class="generate-palette-btn bg-transparent border-2 border-orange-500 text-orange-600 hover:bg-orange-500 hover:text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 flex items-center justify-center text-sm">
+                                    ✨ Generate Palette
+                                </button>
+                                <button class="suggest-typography-btn bg-transparent border-2 border-teal-500 text-teal-600 hover:bg-teal-500 hover:text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 flex items-center justify-center text-sm">
+                                    ✨ Typography
+                                </button>
+                                <button class="social-post-btn bg-transparent border-2 border-pink-500 text-pink-600 hover:bg-pink-500 hover:text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 flex items-center justify-center text-sm">
+                                    ✨ Social Post
+                                </button>
+                                <button class="case-study-btn bg-transparent border-2 border-red-500 text-red-600 hover:bg-red-500 hover:text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 flex items-center justify-center text-sm">
+                                    ✨ Case Study
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="w-full py-20 bg-white">
+             <div class="max-w-4xl mx-auto px-8">
+                 <h2 class="text-4xl font-bold text-indigo-700 mb-8 text-center animate-on-scroll fade-in-up">Get in Touch</h2>
+                <div class="flex flex-col items-center space-y-6">
+                    <p class="text-lg text-gray-700 text-center max-w-xl animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
+                        I'm always open to new opportunities and collaborations. Feel free to reach out!
+                    </p>
+
+                    <div class="flex justify-center gap-4 animate-on-scroll fade-in-up" style="animation-delay: 0.4s;">
+                        <a href="https://www.linkedin.com/in/jaakko1-kkallio1979/" target="_blank" class="p-3 bg-indigo-100 rounded-full text-indigo-700 hover:bg-indigo-200 transition duration-300 ease-in-out transform hover:scale-110 shadow-md">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-8.401c0-7.003-8.603-6.756-10.037-3.314v-2.285z"/></svg>
+                        </a>
+                     
+                    </div>
+
+                    <div class="w-full max-w-xl bg-white p-8 rounded-lg shadow-lg border border-gray-200 animate-on-scroll fade-in-up" style="animation-delay: 0.6s;">
+                        <h3 class="text-2xl font-semibold text-indigo-700 mb-6 text-center">Send Me a Message</h3>
+                        <form id="contact-form" class="space-y-4">
+                            <div>
+                                <label for="contact-name" class="block text-gray-700 text-sm font-bold mb-2">Name:</label>
+                                <input type="text" id="contact-name" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Your Name" required>
+                            </div>
+                            <div>
+                                <label for="contact-email" class="block text-gray-700 text-sm font-bold mb-2">Email:</label>
+                                <input type="email" id="contact-email" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="your.email@example.com" required>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label for="contact-message" class="block text-gray-700 text-sm font-bold">Message:</label>
+                                    <button type="button" id="get-message-ideas-btn" class="text-sm text-indigo-600 hover:underline">✨ Get Message Ideas</button>
+                                </div>
+                                <textarea id="contact-message" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" rows="5" placeholder="Your message here..." required></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105">
+                                Send Message
+                            </button>
+                            <div id="form-status-message" class="mt-4 text-center text-sm hidden"></div>
+                        </form>
+                    </div>
+                    <div id="received-messages-container" class="w-full max-w-xl mt-8">
+                        <!-- Received messages will be appended here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-600 text-white text-center p-6">
+        <p>&copy; 2025 Jaakko</p>
+    </footer>
+
+    <!-- MODALS SECTION -->
+    <div id="project-details-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3 id="project-details-title" class="text-2xl font-bold text-indigo-700 mb-4"></h3>
+            <!-- Carousel container --><div id="project-carousel" class="relative w-full mb-4">
+                <!-- Carousel wrapper --><div id="carousel-wrapper" class="relative h-56 overflow-hidden rounded-lg md:h-80">
+                    <!-- Images will be injected here by JavaScript --></div>
+                <!-- Slider controls --><button type="button" id="carousel-prev" class="absolute top-0 left-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 group-hover:bg-white/50 group-focus:ring-4 group-focus:ring-white group-focus:outline-none">
+                        <svg class="w-4 h-4 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 1 1 5l4 4"/>
+                        </svg>
+                        <span class="sr-only">Previous</span>
+                    </span>
+                </button>
+                <button type="button" id="carousel-next" class="absolute top-0 right-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 group-hover:bg-white/50 group-focus:ring-4 group-focus:ring-white group-focus:outline-none">
+                        <svg class="w-4 h-4 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/>
+                        </svg>
+                        <span class="sr-only">Next</span>
+                    </span>
+                </button>
+            </div>
+            <p id="project-details-description" class="text-gray-700 leading-relaxed"></p>
+        </div>
+    </div>
+    
+    <div id="title-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3 class="text-2xl font-bold text-blue-700 mb-4">Suggest Project Title ✨</h3>
+            <label for="title-keywords" class="block text-gray-700 text-sm font-bold mb-2">Keywords & Project Details:</label>
+            <textarea id="title-keywords" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 mb-4" rows="3" placeholder="e.g., 'branding for a tech startup, modern, bold'"></textarea>
+            <button id="generate-title-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition duration-300 ease-in-out flex items-center justify-center w-full">
+                Suggest Titles
+                <span id="title-spinner" class="loading-spinner hidden"></span>
+            </button>
+            <div id="generated-titles-output" class="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200 text-left w-full hidden">
+                <h4 class="font-semibold text-blue-800 mb-2">Title Suggestions:</h4>
+                <ul id="suggested-titles-list" class="list-disc list-inside space-y-2 text-gray-700"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="palette-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3 class="text-2xl font-bold text-orange-700 mb-4">Generate Color Palette ✨</h3>
+            <label for="palette-keywords" class="block text-gray-700 text-sm font-bold mb-2">Mood, Theme, or Keywords:</label>
+            <input type="text" id="palette-keywords" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 mb-4" placeholder="e.g., 'Calm and professional', 'Vibrant and energetic'">
+            <button id="generate-palette-btn" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition duration-300 ease-in-out flex items-center justify-center w-full">
+                Generate Palette
+                <span id="palette-spinner" class="loading-spinner hidden"></span>
+            </button>
+            <div id="generated-palette-output" class="mt-6 p-4 bg-orange-50 rounded-lg border border-orange-200 text-left w-full hidden">
+                <h4 class="font-semibold text-orange-800 mb-2">Generated Palette:</h4>
+                <div id="color-swatches" class="flex flex-wrap gap-4 mb-4"></div>
+                <p id="generated-palette-text" class="text-gray-700 leading-relaxed"></p>
+                <button id="copy-palette-text" class="bg-indigo-500 hover:bg-indigo-600 text-white text-sm py-2 px-4 rounded-lg mt-4">Copy Hex Codes</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="typography-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3 class="text-2xl font-bold text-teal-700 mb-4">Suggest Typography Pairings ✨</h3>
+            <label for="typography-context-input" class="block text-gray-700 text-sm font-bold mb-2">Context/Project Mood:</label>
+            <textarea id="typography-context-input" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 mb-4" rows="2" placeholder="e.g., 'Modern and minimalist branding', 'Elegant wedding invitation'"></textarea>
+            <button id="generate-typography-btn" class="bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition duration-300 ease-in-out flex items-center justify-center w-full">
+                Suggest Pairings
+                <span id="typography-spinner" class="loading-spinner hidden"></span>
+            </button>
+            <div id="generated-typography-output" class="mt-6 p-4 bg-teal-50 rounded-lg border border-teal-200 text-left w-full hidden">
+                <h4 class="font-semibold text-teal-800 mb-2">Typography Suggestions:</h4>
+                <p id="generated-typography-text" class="text-gray-700 leading-relaxed whitespace-pre-wrap"></p>
+                <button id="copy-typography-text" class="bg-indigo-500 hover:bg-indigo-600 text-white text-sm py-2 px-4 rounded-lg mt-4">Copy Text</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="case-study-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3 class="text-2xl font-bold text-red-700 mb-4">Generate Case Study Outline ✨</h3>
+            <p class="text-gray-700 text-sm mb-2">Project: <span id="case-study-project-title" class="font-semibold"></span></p>
+            <p class="text-gray-700 text-sm mb-4">Description: <span id="case-study-project-description" class="text-xs"></span></p>
+            <button id="generate-case-study-btn-modal" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition duration-300 ease-in-out flex items-center justify-center w-full">
+                Generate Outline
+                <span id="case-study-spinner" class="loading-spinner hidden"></span>
+            </button>
+            <div id="generated-case-study-output" class="mt-6 p-4 bg-red-50 rounded-lg border border-red-200 text-left w-full hidden">
+                <h4 class="font-semibold text-red-800 mb-2">Generated Outline:</h4>
+                <p id="generated-case-study-text" class="text-gray-700 leading-relaxed whitespace-pre-wrap"></p>
+                <button id="copy-case-study-text" class="bg-indigo-500 hover:bg-indigo-600 text-white text-sm py-2 px-4 rounded-lg mt-4">Copy to Clipboard</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="social-post-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3 class="text-2xl font-bold text-pink-700 mb-4">Generate Social Media Post ✨</h3>
+            <p class="text-gray-700 text-sm mb-2">Project: <span id="social-post-project-title" class="font-semibold"></span></p>
+            <label for="social-platform-input" class="block text-gray-700 text-sm font-bold mb-2">Platform:</label>
+            <select id="social-platform-input" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500 mb-4">
+                <option>LinkedIn</option>
+                <option>Instagram</option>
+                <option>Twitter (X)</option>
+            </select>
+            <button id="generate-social-post-btn-modal" class="bg-pink-600 hover:bg-pink-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition duration-300 ease-in-out flex items-center justify-center w-full">
+                Generate Post
+                <span id="social-post-spinner" class="loading-spinner hidden"></span>
+            </button>
+            <div id="generated-social-post-output" class="mt-6 p-4 bg-pink-50 rounded-lg border border-pink-200 text-left w-full hidden">
+                <h4 class="font-semibold text-pink-800 mb-2">Generated Post:</h4>
+                <p id="generated-social-post-text" class="text-gray-700 leading-relaxed whitespace-pre-wrap"></p>
+                <button id="copy-social-post-text" class="bg-indigo-500 hover:bg-indigo-600 text-white text-sm py-2 px-4 rounded-lg mt-4">Copy to Clipboard</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="draft-reply-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3 class="text-2xl font-bold text-indigo-700 mb-4">Draft Client Reply ✨</h3>
+            <div class="mb-4 p-3 bg-gray-100 border border-gray-200 rounded-lg">
+                <h4 class="font-semibold text-gray-800 mb-1">Original Message:</h4>
+                <p id="original-message-text" class="text-gray-600 text-sm"></p>
+            </div>
+            <button id="generate-reply-btn-modal" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition duration-300 ease-in-out flex items-center justify-center w-full">
+                Generate Reply
+                <span id="reply-spinner" class="loading-spinner hidden"></span>
+            </button>
+            <div id="generated-reply-output" class="mt-6 p-4 bg-indigo-50 rounded-lg border border-indigo-200 text-left w-full hidden">
+                <h4 class="font-semibold text-indigo-800 mb-2">Suggested Reply:</h4>
+                <p id="generated-reply-text" class="text-gray-700 leading-relaxed whitespace-pre-wrap"></p>
+                <button id="copy-reply-text" class="bg-indigo-500 hover:bg-indigo-600 text-white text-sm py-2 px-4 rounded-lg mt-4">Copy to Clipboard</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="skill-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3 class="text-2xl font-bold text-indigo-700 mb-4">About My <span id="skill-modal-title"></span> Skill ✨</h3>
+            <div id="generated-skill-output" class="p-4 bg-indigo-50 rounded-lg border border-indigo-200 text-left w-full">
+                <div id="skill-spinner-container" class="text-center p-4">
+                    <span class="loading-spinner"></span>
+                    <p class="mt-2 text-gray-600">Generating explanation...</p>
+                </div>
+                <p id="generated-skill-text" class="text-gray-700 leading-relaxed whitespace-pre-wrap hidden"></p>
+                <button id="copy-skill-text" class="bg-indigo-500 hover:bg-indigo-600 text-white text-sm py-2 px-4 rounded-lg mt-4 hidden">Copy Text</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="message-idea-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3 class="text-2xl font-bold text-indigo-700 mb-4">Generate a Message Idea ✨</h3>
+            <label for="message-purpose-input" class="block text-gray-700 text-sm font-bold mb-2">What is the purpose of your message?</label>
+            <input type="text" id="message-purpose-input" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-4" placeholder="e.g., 'Job opportunity', 'Collaboration proposal', 'Quote for branding'">
+            <button id="generate-message-idea-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition duration-300 ease-in-out flex items-center justify-center w-full">
+                Generate Idea
+                <span id="message-idea-spinner" class="loading-spinner hidden"></span>
+            </button>
+            <div id="generated-message-output" class="mt-6 p-4 bg-indigo-50 rounded-lg border border-indigo-200 text-left w-full hidden">
+                <h4 class="font-semibold text-indigo-800 mb-2">Suggested Message:</h4>
+                <p id="generated-message-text" class="text-gray-700 leading-relaxed whitespace-pre-wrap"></p>
+                <button id="use-message-btn" class="bg-green-500 hover:bg-green-600 text-white text-sm py-2 px-4 rounded-lg mt-4">Use This Message</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Element Selection ---
+            const menuToggle = document.getElementById('menu-toggle');
+            const closeMenu = document.getElementById('close-menu');
+            const offCanvasMenu = document.getElementById('off-canvas-menu');
+            const overlay = document.getElementById('overlay');
+            const menuLinks = document.querySelectorAll('.menu-link');
+
+            // --- Modals & Buttons ---
+            const modals = document.querySelectorAll('.modal');
+            const contactForm = document.getElementById('contact-form');
+            const receivedMessagesContainer = document.getElementById('received-messages-container');
+            
+            // --- Data for Projects ---
+            const projectsData = {
+                '1': {
+                    title: "Brand Identity Design",
+                    description: "A complete brand overhaul for a tech startup, including logo, color palette, and typography. This project focused on creating a modern and trustworthy brand presence.",
+                    images: [
+                        'https://placehold.co/600x400/B8B8FF/3F51B5?text=Brand+Concept+1',
+                        'https://placehold.co/600x400/C3C3FF/3F51B5?text=Logo+Exploration',
+                        'https://placehold.co/600x400/AEAEFF/3F51B5?text=Final+Styleguide'
+                    ]
+                },
+                '2': {
+                    title: "Responsive Web Design",
+                    description: "Designed and prototyped a responsive website for an e-commerce platform, focusing on user experience and conversion optimization.",
+                    images: [
+                        'https://placehold.co/600x400/B8B8FF/3F51B5?text=Homepage+Desktop',
+                        'https://placehold.co/600x400/C3C3FF/3F51B5?text=Product+Page',
+                        'https://placehold.co/600x400/AEAEFF/3F51B5?text=Mobile+View'
+                    ]
+                },
+                '3': {
+                    title: "Digital Illustration Series",
+                    description: "A series of digital illustrations for a children's book, bringing characters to life with vibrant colors and engaging characters.",
+                    images: [
+                        'https://placehold.co/600x400/B8B8FF/3F51B5?text=Character+Sketch',
+                        'https://placehold.co/600x400/C3C3FF/3F51B5?text=Scene+Illustration',
+                        'https://placehold.co/600x400/AEAEFF/3F51B5?text=Book+Cover+Art'
+                    ]
+                }
+            };
+
+            // --- Off-canvas Menu Logic ---
+            const openMenu = () => {
+                offCanvasMenu.classList.add('open');
+                overlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closeMenuFunc = () => {
+                offCanvasMenu.classList.remove('open');
+                overlay.classList.remove('open');
+                document.body.style.overflow = '';
+            };
+
+            menuToggle.addEventListener('click', openMenu);
+            closeMenu.addEventListener('click', closeMenuFunc);
+            overlay.addEventListener('click', closeMenuFunc);
+            menuLinks.forEach(link => link.addEventListener('click', closeMenuFunc));
+
+            // --- Scroll Animation Observer ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+            
+            // --- Helper function for clipboard copy ---
+            function copyToClipboard(element) {
+                const textToCopy = element.textContent;
+                navigator.clipboard.writeText(textToCopy).catch(err => console.error('Failed to copy text: ', err));
+            }
+
+            // --- Generic Modal Logic ---
+            function openModal(modal, setupFunction) {
+                if (setupFunction) setupFunction();
+                modal.style.display = 'flex';
+            }
+
+            modals.forEach(modal => {
+                const closeBtn = modal.querySelector('.close-button');
+                closeBtn.addEventListener('click', () => modal.style.display = 'none');
+                modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+            });
+            
+            // --- Project Details Modal & Carousel Logic ---
+            let currentSlides = [];
+            let currentSlideIndex = 0;
+
+            function showSlide(index) {
+                currentSlides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+            }
+
+            document.getElementById('carousel-next').addEventListener('click', () => {
+                currentSlideIndex = (currentSlideIndex + 1) % currentSlides.length;
+                showSlide(currentSlideIndex);
+            });
+
+            document.getElementById('carousel-prev').addEventListener('click', () => {
+                currentSlideIndex = (currentSlideIndex - 1 + currentSlides.length) % currentSlides.length;
+                showSlide(currentSlideIndex);
+            });
+
+            document.querySelectorAll('.view-project-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const projectCard = button.closest('.bg-gray-50') || button.closest('.bg-white'); // Adapted for new bg color
+                    const projectId = projectCard.querySelector('.project-title').dataset.projectId;
+                    const projectData = projectsData[projectId];
+
+                    if (projectData) {
+                        const modal = document.getElementById('project-details-modal');
+                        const carouselWrapper = document.getElementById('carousel-wrapper');
+                        
+                        document.getElementById('project-details-title').textContent = projectData.title;
+                        document.getElementById('project-details-description').textContent = projectData.description;
+                        
+                        carouselWrapper.innerHTML = ''; // Clear previous images
+                        projectData.images.forEach((src) => {
+                            const slide = document.createElement('div');
+                            slide.className = 'carousel-slide';
+                            slide.innerHTML = `<img src="${src}" alt="${projectData.title}" class="absolute block w-full h-full object-cover -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2 rounded-lg">`;
+                            carouselWrapper.appendChild(slide);
+                        });
+
+                        currentSlides = Array.from(carouselWrapper.children);
+                        currentSlideIndex = 0;
+                        showSlide(currentSlideIndex);
+                        openModal(modal);
+                    }
+                });
+            });
+            
+            // --- Gemini API Call Function with Exponential Backoff ---
+            const callGeminiAPI = async (prompt, retries = 0) => {
+                const apiKey = ""; // Canvas will automatically provide the API key
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+                const payload = { contents: [{ role: "user", parts: [{ text: prompt }] }] };
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 429 && retries < 5) {
+                            const delay = Math.pow(2, retries) * 1000 + Math.random() * 1000;
+                            await new Promise(res => setTimeout(res, delay));
+                            return callGeminiAPI(prompt, retries + 1);
+                        }
+                        throw new Error(`API error: ${response.status} ${response.statusText}`);
+                    }
+
+                    const result = await response.json();
+                    if (result.candidates?.[0]?.content?.parts?.[0]?.text) {
+                        return result.candidates[0].content.parts[0].text;
+                    } else {
+                        throw new Error('Invalid API response structure');
+                    }
+                } catch (error) {
+                    console.error('Error calling Gemini API:', error);
+                    return `Error: ${error.message}`;
+                }
+            };
+            
+            // --- Gemini Feature Initialization ---
+            function initializeGeminiFeature(buttonSelector, modalSelector, setup, generator) {
+                document.querySelectorAll(buttonSelector).forEach(button => {
+                    button.addEventListener('click', () => {
+                        const projectCard = button.closest('.bg-white') || button.closest('.bg-gray-50');
+                        const modal = document.getElementById(modalSelector);
+                        openModal(modal, () => setup(projectCard, modal));
+                    });
+                });
+                generator();
+            }
+
+            // Skill Explanation
+            document.querySelectorAll('.skill-tag').forEach(tag => {
+                tag.addEventListener('click', async () => {
+                    const skillName = tag.dataset.skill || tag.textContent.trim(); // Handle missing data-skill
+                    const modal = document.getElementById('skill-modal');
+                    const titleEl = document.getElementById('skill-modal-title');
+                    const spinnerEl = document.getElementById('skill-spinner-container');
+                    const textEl = document.getElementById('generated-skill-text');
+                    const copyBtn = document.getElementById('copy-skill-text');
+                    
+                    openModal(modal, () => {
+                        titleEl.textContent = skillName;
+                        textEl.classList.add('hidden');
+                        copyBtn.classList.add('hidden');
+                        spinnerEl.classList.remove('hidden');
+                    });
+
+                    const prompt = `As a senior graphic designer, briefly explain the importance of "${skillName}" and your approach to it. Keep it to 2-3 concise sentences.`;
+                    const generatedText = await callGeminiAPI(prompt);
+
+                    textEl.textContent = generatedText;
+                    spinnerEl.classList.add('hidden');
+                    textEl.classList.remove('hidden');
+                    copyBtn.classList.remove('hidden');
+                });
+            });
+            document.getElementById('copy-skill-text').addEventListener('click', (e) => copyToClipboard(e.target.previousElementSibling));
+
+            // Suggest Project Title
+            let currentProjectTitleElement;
+            initializeGeminiFeature('.suggest-title-btn', 'title-modal', 
+                (projectCard) => {
+                    currentProjectTitleElement = projectCard.querySelector('.project-title');
+                    document.getElementById('title-keywords').value = projectCard.querySelector('.project-description').textContent.trim();
+                    document.getElementById('generated-titles-output').classList.add('hidden');
+                },
+                () => {
+                    document.getElementById('generate-title-btn').addEventListener('click', async (e) => {
+                        const button = e.target;
+                        const spinner = document.getElementById('title-spinner');
+                        const outputContainer = document.getElementById('generated-titles-output');
+                        const list = document.getElementById('suggested-titles-list');
+                        const keywords = document.getElementById('title-keywords').value.trim();
+                        
+                        button.disabled = true; spinner.classList.remove('hidden'); outputContainer.classList.add('hidden'); list.innerHTML = '';
+
+                        const prompt = `Generate 5 creative project title options for a graphic design project based on: "${keywords}". Provide a simple numbered list.`;
+                        const generatedText = await callGeminiAPI(prompt);
+                        
+                        generatedText.split('\n').filter(line => line.trim() !== '').forEach(title => {
+                            const listItem = document.createElement('li');
+                            listItem.textContent = title.replace(/^\d+\.\s*/, '').replace(/\*/g, '').trim();
+                            listItem.className = 'cursor-pointer p-2 hover:bg-blue-100 rounded-lg';
+                            listItem.onclick = () => {
+                                currentProjectTitleElement.textContent = listItem.textContent;
+                                document.getElementById('title-modal').style.display = 'none';
+                            };
+                            list.appendChild(listItem);
+                        });
+                        
+                        spinner.classList.add('hidden'); button.disabled = false; outputContainer.classList.remove('hidden');
+                    });
+                }
+            );
+
+            // Generate Color Palette
+            initializeGeminiFeature('.generate-palette-btn', 'palette-modal',
+                () => {
+                    document.getElementById('palette-keywords').value = '';
+                    document.getElementById('generated-palette-output').classList.add('hidden');
+                },
+                () => {
+                    document.getElementById('generate-palette-btn').addEventListener('click', async (e) => {
+                        const button = e.target;
+                        const spinner = document.getElementById('palette-spinner');
+                        const outputContainer = document.getElementById('generated-palette-output');
+                        const swatchesContainer = document.getElementById('color-swatches');
+                        const textEl = document.getElementById('generated-palette-text');
+                        const keywords = document.getElementById('palette-keywords').value.trim();
+
+                        button.disabled = true; spinner.classList.remove('hidden'); outputContainer.classList.add('hidden'); swatchesContainer.innerHTML = '';
+                        
+                        const prompt = `Generate a color palette (5 hex codes) for: "${keywords}". Provide a comma-separated list of hex codes, then a newline, then a brief explanation.`;
+                        const generatedText = await callGeminiAPI(prompt);
+                        
+                        const [hexString, ...explanation] = generatedText.split('\n');
+                        textEl.textContent = explanation.join('\n');
+                        hexString.match(/#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})/g)?.forEach(hex => {
+                            const swatch = document.createElement('div');
+                            swatch.className = 'color-swatch';
+                            swatch.style.backgroundColor = hex;
+                            swatch.title = hex;
+                            swatchesContainer.appendChild(swatch);
+                        });
+
+                        spinner.classList.add('hidden'); button.disabled = false; outputContainer.classList.remove('hidden');
+                    });
+                    document.getElementById('copy-palette-text').addEventListener('click', (e) => copyToClipboard(e.target.parentElement.querySelector('#generated-palette-text')));
+                }
+            );
+
+            // Suggest Typography Pairings
+            initializeGeminiFeature('.suggest-typography-btn', 'typography-modal',
+                () => {
+                    document.getElementById('typography-context-input').value = '';
+                    document.getElementById('generated-typography-output').classList.add('hidden');
+                },
+                () => {
+                    document.getElementById('generate-typography-btn').addEventListener('click', async (e) => {
+                        const button = e.target;
+                        const spinner = document.getElementById('typography-spinner');
+                        const outputContainer = document.getElementById('generated-typography-output');
+                        const textEl = document.getElementById('generated-typography-text');
+                        const context = document.getElementById('typography-context-input').value.trim();
+                        
+                        button.disabled = true; spinner.classList.remove('hidden'); outputContainer.classList.add('hidden');
+
+                        const prompt = `Suggest 3 professional typography pairings for a design project with a mood of "${context}". For each, suggest a headline and body font, and explain why they work well together.`;
+                        const generatedText = await callGeminiAPI(prompt);
+                        
+                        textEl.textContent = generatedText;
+                        spinner.classList.add('hidden'); button.disabled = false; outputContainer.classList.remove('hidden');
+                    });
+                    document.getElementById('copy-typography-text').addEventListener('click', (e) => copyToClipboard(e.target.previousElementSibling));
+                }
+            );
+
+            // Other features (Social, Case Study)
+            let currentProjectContext = {};
+            const setupProjectContext = (projectCard) => {
+                currentProjectContext.title = projectCard.querySelector('.project-title').textContent.trim();
+                currentProjectContext.description = projectCard.querySelector('.project-description').textContent.trim();
+            };
+
+            initializeGeminiFeature('.social-post-btn', 'social-post-modal',
+                (card, modal) => {
+                    setupProjectContext(card);
+                    modal.querySelector('#social-post-project-title').textContent = currentProjectContext.title;
+                    modal.querySelector('#generated-social-post-output').classList.add('hidden');
+                },
+                () => {
+                     document.getElementById('generate-social-post-btn-modal').addEventListener('click', async (e) => {
+                        const button = e.target, spinner = button.querySelector('.loading-spinner'), output = document.getElementById('generated-social-post-output');
+                        const platform = document.getElementById('social-platform-input').value;
+                        button.disabled = true; spinner.classList.remove('hidden'); output.classList.add('hidden');
+                        const prompt = `Draft a social media post for ${platform} for a project titled "${currentProjectContext.title}". Description: "${currentProjectContext.description}". Include 3-5 relevant hashtags.`;
+                        output.querySelector('#generated-social-post-text').textContent = await callGeminiAPI(prompt);
+                        button.disabled = false; spinner.classList.add('hidden'); output.classList.remove('hidden');
+                    });
+                    document.getElementById('copy-social-post-text').addEventListener('click', (e) => copyToClipboard(e.target.previousElementSibling));
+                }
+            );
+            
+            initializeGeminiFeature('.case-study-btn', 'case-study-modal',
+                (card, modal) => {
+                    setupProjectContext(card);
+                    modal.querySelector('#case-study-project-title').textContent = currentProjectContext.title;
+                    modal.querySelector('#case-study-project-description').textContent = currentProjectContext.description;
+                    modal.querySelector('#generated-case-study-output').classList.add('hidden');
+                },
+                () => {
+                    document.getElementById('generate-case-study-btn-modal').addEventListener('click', async (e) => {
+                        const button = e.target, spinner = button.querySelector('.loading-spinner'), output = document.getElementById('generated-case-study-output');
+                        button.disabled = true; spinner.classList.remove('hidden'); output.classList.add('hidden');
+                        const prompt = `Generate a case study outline for a project titled "${currentProjectContext.title}". Description: "${currentProjectContext.description}". Include sections for Challenge, Process, Solution, and Impact with bullet points.`;
+                        output.querySelector('#generated-case-study-text').textContent = await callGeminiAPI(prompt);
+                        button.disabled = false; spinner.classList.add('hidden'); output.classList.remove('hidden');
+                    });
+                    document.getElementById('copy-case-study-text').addEventListener('click', (e) => copyToClipboard(e.target.previousElementSibling));
+                }
+            );
+            
+            // --- Contact Form Logic ---
+            contactForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const formStatus = document.getElementById('form-status-message');
+                const name = document.getElementById('contact-name').value;
+                const email = document.getElementById('contact-email').value;
+                const message = document.getElementById('contact-message').value;
+                
+                formStatus.textContent = 'Sending...'; 
+                formStatus.className = 'mt-4 text-center text-sm text-gray-600';
+                formStatus.classList.remove('hidden');
+
+                setTimeout(() => {
+                    if (name && email && message) {
+                        formStatus.textContent = 'Message sent successfully!'; 
+                        formStatus.className = 'mt-4 text-center text-sm text-green-600';
+                        
+                        // Create Message Card for "Draft Reply" demo
+                        const cardHTML = `<div class="bg-white p-4 rounded-lg shadow-md border border-gray-200 mt-4 animate-on-scroll fade-in-up"><h4 class="font-bold text-gray-800">New Message From: ${name} (${email})</h4><p class="text-gray-600 my-2">${message}</p><button class="draft-reply-btn bg-indigo-500 hover:bg-indigo-600 text-white text-sm py-2 px-4 rounded-lg flex items-center">✨ Draft Reply</button></div>`;
+                        receivedMessagesContainer.insertAdjacentHTML('beforeend', cardHTML);
+                        observer.observe(receivedMessagesContainer.lastElementChild);
+                        
+                        // Attach event listener to new button
+                        receivedMessagesContainer.querySelector('.draft-reply-btn:last-child').addEventListener('click', (e) => {
+                            const originalMessage = e.target.previousElementSibling.textContent;
+                            openModal(document.getElementById('draft-reply-modal'), () => {
+                                document.getElementById('original-message-text').textContent = originalMessage;
+                                document.getElementById('generated-reply-output').classList.add('hidden');
+                            });
+                        });
+                        
+                        contactForm.reset();
+                    } else {
+                        formStatus.textContent = 'Please fill all fields.'; 
+                        formStatus.className = 'mt-4 text-center text-sm text-red-600';
+                    }
+                }, 1000);
+            });
+            
+            // Draft Reply Logic
+            document.getElementById('generate-reply-btn-modal').addEventListener('click', async (e) => {
+                const button = e.target, spinner = button.querySelector('.loading-spinner'), output = document.getElementById('generated-reply-output');
+                const originalMessage = document.getElementById('original-message-text').textContent;
+                button.disabled = true; spinner.classList.remove('hidden'); output.classList.add('hidden');
+                const prompt = `You are a designer named Jaakko. Draft a professional reply to the client message: "${originalMessage}". Suggest the next step.`;
+                output.querySelector('#generated-reply-text').textContent = await callGeminiAPI(prompt);
+                button.disabled = false; spinner.classList.add('hidden'); output.classList.remove('hidden');
+            });
+            document.getElementById('copy-reply-text').addEventListener('click', (e) => copyToClipboard(e.target.previousElementSibling));
+
+            // Message Ideas Logic
+            document.getElementById('get-message-ideas-btn').addEventListener('click', () => {
+                openModal(document.getElementById('message-idea-modal'), () => {
+                    document.getElementById('message-purpose-input').value = '';
+                    document.getElementById('generated-message-output').classList.add('hidden');
+                });
+            });
+
+            document.getElementById('generate-message-idea-btn').addEventListener('click', async (e) => {
+                const button = e.target, spinner = button.querySelector('.loading-spinner'), output = document.getElementById('generated-message-output');
+                const purpose = document.getElementById('message-purpose-input').value.trim();
+                button.disabled = true; spinner.classList.remove('hidden'); output.classList.add('hidden');
+                const prompt = `Draft a professional message to a designer for the purpose of: "${purpose}".`;
+                output.querySelector('#generated-message-text').textContent = await callGeminiAPI(prompt);
+                button.disabled = false; spinner.classList.add('hidden'); output.classList.remove('hidden');
+            });
+
+            document.getElementById('use-message-btn').addEventListener('click', () => {
+                const messageText = document.getElementById('generated-message-text').textContent;
+                document.getElementById('contact-message').value = messageText;
+                document.getElementById('message-idea-modal').style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
